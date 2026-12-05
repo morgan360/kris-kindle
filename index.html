@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Kris Kindle</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="snow" aria-hidden="true"></div>
+
+  <!-- ============ ORGANISER ============ -->
+  <main id="organiser" class="wrap" hidden>
+    <header class="hero">
+      <div class="hero-icon" aria-hidden="true">🎄</div>
+      <h1>Kris Kindle</h1>
+      <p class="sub">Run the draw, then send each person their own secret link.</p>
+    </header>
+
+    <section class="card">
+      <h2><span class="step">1</span> The details</h2>
+      <label>Event name
+        <input id="eventName" type="text" maxlength="60" placeholder="Family Kris Kindle 2026">
+      </label>
+      <div class="row">
+        <label>Budget
+          <input id="budget" type="text" maxlength="20" placeholder="€30">
+        </label>
+        <label>Exchange date
+          <input id="date" type="date">
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">2</span> Who's taking part? <span id="count" class="pill">0 / 20</span></h2>
+      <form id="addForm" class="add-row">
+        <input id="newName" type="text" maxlength="40" placeholder="Name" autocomplete="off" required>
+        <button type="submit" class="btn">Add</button>
+      </form>
+      <ul id="people" class="people"></ul>
+      <p class="hint">The gift-idea note is optional. It's shown to whoever draws that person.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">3</span> Who can't draw who?</h2>
+      <p class="hint">For couples or people in the same house. It works both ways.</p>
+      <div class="add-row">
+        <select id="exA" aria-label="First person"></select>
+        <span class="amp">&amp;</span>
+        <select id="exB" aria-label="Second person"></select>
+        <button id="addEx" class="btn" type="button">Add</button>
+      </div>
+      <ul id="exclusions" class="chips"></ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">4</span> Draw names</h2>
+      <p class="hint">Nobody, including you, will see who got who.</p>
+      <button id="drawBtn" class="btn btn-big" type="button">🎁 Draw names</button>
+      <p id="drawError" class="error" role="alert"></p>
+
+      <div id="results" hidden>
+        <div class="backup-box">
+          <h3>🔒 Save a sealed backup first</h3>
+          <p class="hint">If someone loses their link, you can use this to send it again without seeing the results. Choose a passphrase you'll remember.</p>
+          <div class="add-row">
+            <input id="passphrase" type="password" placeholder="Backup passphrase" autocomplete="new-password">
+            <button id="saveBackup" class="btn" type="button">Save backup</button>
+          </div>
+          <p id="backupMsg" class="ok"></p>
+        </div>
+        <h3>Send each person their link</h3>
+        <p class="hint">Send each link only to the person it's named for. Once you leave this page, links can only be got back from the backup.</p>
+        <ul id="links" class="links"></ul>
+      </div>
+    </section>
+
+    <section class="card subtle">
+      <h2>🔁 Resend a lost link</h2>
+      <p class="hint">Unlock your sealed backup to get someone's link again. Matches stay hidden.</p>
+      <div class="add-row">
+        <input id="restorePass" type="password" placeholder="Backup passphrase" autocomplete="current-password">
+        <button id="unlockBtn" class="btn" type="button">Unlock</button>
+      </div>
+      <p class="hint">Using another device? <label class="file-label">Load a backup file<input id="backupFile" type="file" accept=".json,application/json" hidden></label></p>
+      <p id="restoreMsg" class="error" role="alert"></p>
+      <ul id="restoreLinks" class="links"></ul>
+    </section>
+
+    <footer class="foot">Made with ❤️ for the family · nothing is stored online</footer>
+  </main>
+
+  <!-- ============ REVEAL ============ -->
+  <main id="reveal" class="wrap reveal" hidden>
+    <p class="event-name" id="rEvent"></p>
+    <h1 class="hi">Hi <span id="rGiver"></span>! 👋</h1>
+    <p class="sub">This link is for <strong id="rGiver2"></strong>. If that's not you, please close it now!</p>
+
+    <button id="giftBtn" class="gift" type="button" aria-label="Open your gift to see who you're buying for">
+      <span class="lid"><span class="bow"></span></span>
+      <span class="box"></span>
+      <span class="tap">Tap to open</span>
+    </button>
+
+    <section id="answer" class="card answer" hidden>
+      <p class="label">You're buying for…</p>
+      <p class="recipient" id="rRecipient"></p>
+      <div class="facts">
+        <div id="rBudgetWrap" class="fact" hidden><span class="fact-k">Budget</span><span id="rBudget" class="fact-v"></span></div>
+        <div id="rDateWrap" class="fact" hidden><span class="fact-k">Exchange</span><span id="rDate" class="fact-v"></span></div>
+      </div>
+      <div id="rNoteWrap" class="note" hidden>
+        <p class="fact-k">Gift ideas</p>
+        <p id="rNote"></p>
+      </div>
+      <p class="hint">🤫 Keep it secret!</p>
+      <button id="hideBtn" class="btn btn-ghost" type="button">Hide it again</button>
+    </section>
+
+    <section id="badLink" class="card" hidden>
+      <h2>Hmm, this link doesn't look right 🤔</h2>
+      <p>It may have been cut short when copied. Ask the organiser to send it again.</p>
+    </section>
+  </main>
+
+  <div id="confetti" aria-hidden="true"></div>
+  <script src="app.js"></script>
+</body>
+</html>
